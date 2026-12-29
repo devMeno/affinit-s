@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   app:
     build: .  # Utilise le Dockerfile dans le même répertoire

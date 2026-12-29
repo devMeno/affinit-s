@@ -1,0 +1,29 @@
+# Fichiers locaux d’environnement et secrets
+/.env
+/.env.*
+!/.env.example
+**/.env.local
+**/.env.*.local
+**/.env.local.php
+**/.env.prod
+**/config/secrets/*/*.decrypt.private.php
+**/auth.json
+
+# Dépendances et fichiers générés Symfony
+**/vendor/
+**/var/
+**/public/bundles/
+**/.phpunit.cache/
+**/.phpunit.result.cache
+
+# Dépendances et builds front-end
+**/node_modules/
+**/public/build/
+
+# IDE, système et fichiers temporaires
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
