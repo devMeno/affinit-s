@@ -1,0 +1,20 @@
+{% import 'macros/ui.html.twig' as ui %}
+
+<article class="tuteur-card">
+    <span class="initiales" aria-hidden="true">{{ tuteur|initiales }}</span>
+    <h2>{{ tuteur.prenom }} {{ tuteur.nom }}</h2>
+    <p><strong>Entreprise :</strong> {{ tuteur.entreprise }}</p>
+    <p><strong>Email :</strong> <a href="mailto:{{ tuteur.email }}">{{ tuteur.email }}</a></p>
+    <p><strong>Téléphone :</strong>
+        {% if tuteur.telephone %}
+            {{ tuteur.telephone|tel }}
+        {% else %}
+            —
+        {% endif %}
+    </p>
+    <p><strong>Compétences :</strong>
+        {{ ui.competences(tuteur.competences, competences_libelles) }}
+    </p>
+    <a href="{{ path('tuteur_show', {id: tuteur.id}) }}">Voir</a>
+    {% block actions %}{% endblock %}
+</article>

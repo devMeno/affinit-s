@@ -1,0 +1,86 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tuteurs – {{ parent() }}{% endblock %}
+
+{% block body %}
+    {% set colonnes = [
+        {libelle: 'Nom', cle: 'nom'},
+        {libelle: 'Prénom'},
+        {libelle: 'Entreprise', cle: 'entreprise'},
+        {libelle: 'Email'},
+        {libelle: 'Téléphone'},
+        {libelle: 'Nb étudiants', cle: 'etudiants'},
+        {libelle: 'Actions'}
+    ] %}
+    {% set nombreTuteurs %}
+        {% for tuteur in tuteurs %}
+            {% if loop.first %}{{ loop.length }}{% endif %}
+        {% else %}
+            0
+        {% endfor %}
+    {% endset %}
+
+    <h1>Liste des tuteurs</h1>
+    <p class="vue-liens">
+        <a href="{{ path('tuteur_index', app.request.query.all|merge({vue: 'tableau'})) }}">Vue tableau</a>
+        <a href="{{ path('tuteur_index', app.request.query.all|merge({vue: 'cartes'})) }}">Vue cartes</a>
+    </p>
+
+    {% if vue == 'cartes' %}
+        <section class="tuteur-cards">
+            {% for tuteur in tuteurs %}
+                {{ include('partials/_tuteur_card.html.twig', {
+                    tuteur: tuteur,
+                    competences_libelles: competences_libelles
+                }) }}
+            {% else %}
+                <p>Aucun tuteur</p>
+            {% endfor %}
+        </section>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    {% for colonne in colonnes %}
+                        <th>
+                            {% if colonne.cle is defined %}
+                                {% set sens = sort == colonne.cle and dir == 'asc' ? 'desc' : 'asc' %}
+                                <a href="{{ path('tuteur_index', app.request.query.all|merge({
+                                    sort: colonne.cle,
+                                    dir: sens
+                                })) }}">
+                                    {{ colonne.libelle|upper }}
+                                </a>
+                                {% if sort == colonne.cle %}
+                                    {{ dir == 'asc' ? '▲' : '▼' }}
+                                {% endif %}
+                            {% else %}
+                                {{ colonne.libelle|upper }}
+                            {% endif %}
+                        </th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for tuteur in tuteurs %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ tuteur.nom }}</td>
+                        <td>{{ tuteur.prenom }}</td>
+                        <td>{{ tuteur.entreprise }}</td>
+                        <td>{{ tuteur.email }}</td>
+                        <td>{{ tuteur.telephone|default('—') }}</td>
+                        <td>{{ tuteur.etudiants|length }}</td>
+                        <td><a href="{{ path('tuteur_show', {id: tuteur.id}) }}">Voir</a></td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="8">Aucun tuteur</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+    <p>{{ nombreTuteurs|trim }} tuteur(s)</p>
+{% endblock %}

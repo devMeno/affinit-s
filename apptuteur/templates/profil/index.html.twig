@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profils – {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h1>Profils actifs</h1>
+    <p><a class="btn" href="{{ path('profil_nouveau') }}">Nouveau profil</a></p>
+
+    <form class="profil-search" method="get" action="{{ path('profil_index') }}">
+        <label for="ville">Ville</label>
+        <input id="ville" name="ville" value="{{ ville }}" placeholder="Toutes les villes">
+
+        <label for="pseudo">Pseudo</label>
+        <input id="pseudo" name="pseudo" value="{{ pseudo }}" placeholder="Rechercher dans les pseudos">
+
+        <button type="submit">Rechercher</button>
+    </form>
+
+    <section class="profil-cards">
+        {% for profil in profils %}
+            {{ include('profil/_carte.html.twig', {profil: profil}) }}
+        {% else %}
+            <p>Aucun profil ne correspond à ces critères.</p>
+        {% endfor %}
+    </section>
+{% endblock %}
