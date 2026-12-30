@@ -9,7 +9,13 @@
         <h2>Mes matchs</h2>
         <div class="profil-cards">
             {% for coeur in matchs %}
-                {% include 'profil/_carte.html.twig' with {profil: coeur.destinataire} %}
+                {% include 'profil/_carte.html.twig' with {
+                    profil: coeur.destinataire,
+                    coeurAction: 'remove',
+                    coeur: coeur,
+                    dateEnvoi: coeur.dateEnvoi,
+                    dateLibelle: 'Cœur envoyé le'
+                } %}
             {% else %}
                 <p>Vous n'avez encore aucun match.</p>
             {% endfor %}
@@ -20,9 +26,13 @@
         <h2>Cœurs envoyés</h2>
         <div class="profil-cards">
             {% for coeur in envoyes %}
-                {% include 'profil/_carte.html.twig' with {profil: coeur.destinataire} %}
-                <p>Envoyé le {{ coeur.dateEnvoi|date('d/m/Y à H:i') }}</p>
-                {% include 'profil/_bouton_coeur_retirer.html.twig' with {coeur: coeur} %}
+                {% include 'profil/_carte.html.twig' with {
+                    profil: coeur.destinataire,
+                    coeurAction: 'remove',
+                    coeur: coeur,
+                    dateEnvoi: coeur.dateEnvoi,
+                    dateLibelle: 'Envoyé le'
+                } %}
             {% else %}
                 <p>Vous n'avez encore envoyé aucun cœur.</p>
             {% endfor %}
@@ -33,8 +43,11 @@
         <h2>Cœurs reçus</h2>
         <div class="profil-cards">
             {% for coeur in recus %}
-                {% include 'profil/_carte.html.twig' with {profil: coeur.emetteur} %}
-                <p>Reçu le {{ coeur.dateEnvoi|date('d/m/Y à H:i') }}</p>
+                {% include 'profil/_carte.html.twig' with {
+                    profil: coeur.emetteur,
+                    dateEnvoi: coeur.dateEnvoi,
+                    dateLibelle: 'Reçu le'
+                } %}
             {% else %}
                 <p>Vous n'avez encore reçu aucun cœur.</p>
             {% endfor %}

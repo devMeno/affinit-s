@@ -5,11 +5,13 @@
 
 
 {% block body %}
-    {{ include('profil/_carte.html.twig', {profil: profil}) }}
-
-    <p>
-        <a class="btn" href="{{ path('profil_modifier', {id: profil.id}) }}">Modifier</a>
-    </p>
+    {{ include('profil/_carte.html.twig', {
+        profil: profil,
+        lienVoir: false,
+        afficherDescription: false,
+        coeurAction: coeurAction,
+        coeur: coeurEnvoye
+    }) }}
 
     <section class="profil-description">
         <h2>Description</h2>
@@ -30,12 +32,10 @@
             {% endif %}
         {% endif %}
 
-        {% if profilCourant and profilCourant.id != profil.id and not envoye %}
-            {{ include('profil/_bouton_coeur.html.twig', {profil: profil}) }}
-        {% elseif profilCourant and profilCourant.id != profil.id and coeurEnvoye %}
-            {{ include('profil/_bouton_coeur_retirer.html.twig', {coeur: coeurEnvoye}) }}
-        {% endif %}
     </section>
 
-    <p><a href="{{ path('profil_index') }}">← Retour à la liste</a></p>
+    <div class="profil-show-actions">
+        <a class="btn btn-secondary" href="{{ path('profil_index') }}">← Retour à la liste</a>
+        <a class="btn btn-secondary" href="{{ path('profil_modifier', {id: profil.id}) }}">Modifier le profil</a>
+    </div>
 {% endblock %}

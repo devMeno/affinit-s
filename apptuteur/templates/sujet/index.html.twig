@@ -19,7 +19,7 @@
     </form>
 
     <section class="sujet-cards">
-        {% for s in sujets|sort((a, b) => a.sujet <=> b.sujet) %}
+        {% for s in sujets %}
             <article class="sujet-card">
                 <h2>{{ ui.badge(s.sujet) }}</h2>
                 <p><strong>Étudiant :</strong> {{ s.etudiant }}</p>
@@ -33,7 +33,6 @@
         {% endfor %}
     </section>
     {% if sujets is not empty %}
-        {% set nombreSujets = sujets|length %}
-        <p>{{ nombreSujets }} sujet{{ nombreSujets == 1 ? '' : 's' }}</p>
+        <p>{{ sujets|length }} sujet{{ sujets|length == 1 ? '' : 's' }}</p>
     {% endif %}
 {% endblock %}

@@ -1,8 +1,12 @@
+{% set route = app.request.attributes.get('_route') %}
 <!DOCTYPE html>
 <html lang="fr">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
         <title>{% block title %}App Tuteur{% endblock %}</title>
         {% block stylesheets %}
             <link rel="stylesheet" href="{{ asset('css/app.css') }}">
@@ -11,12 +15,14 @@
     <body>
         <header>
             <nav class="navbar" aria-label="Navigation principale">
-                <a class="navbar-brand" href="/">App Tuteur</a>
+                <a class="navbar-brand" href="{{ path('profil_index') }}">
+                    Affinités
+                </a>
                 <ul>
-                    <li>
+                    <li class="navbar-account">
                         {% if app.session.get('profil_pseudo') %}
-                            Connecté·e : <strong>{{ app.session.get('profil_pseudo') }}</strong>
-                            <form method="post" action="{{ path('demo_deconnexion') }}" style="display:inline">
+                            <span>Connecté·e : <strong>{{ app.session.get('profil_pseudo') }}</strong></span>
+                            <form method="post" action="{{ path('demo_deconnexion') }}">
                                 <input type="hidden" name="_token" value="{{ csrf_token('demo_deconnexion') }}">
                                 <button type="submit">Changer de profil</button>
                             </form>
@@ -25,28 +31,28 @@
                         {% endif %}
                     </li>
                     <li>
-                        <a class="{{ app.request.attributes.get('_route') in ['tuteur_index', 'tuteur_show'] ? 'active' }}"
+                        <a class="{{ route in ['tuteur_index', 'tuteur_show'] ? 'active' }}"
                            href="{{ path('tuteur_index') }}">Tuteurs</a>
                     </li>
                     <li>
-                        <a class="{{ app.request.attributes.get('_route') == 'etudiant_index' ? 'active' }}"
+                        <a class="{{ route == 'etudiant_index' ? 'active' }}"
                            href="{{ path('etudiant_index') }}">Étudiants</a>
                     </li>
                     <li>
-                        <a class="{{ app.request.attributes.get('_route') == 'sujet_index' ? 'active' }}"
+                        <a class="{{ route == 'sujet_index' ? 'active' }}"
                            href="{{ path('sujet_index') }}">Sujets</a>
                     </li>
                     <li>
-                        <a class="{{ app.request.attributes.get('_route') in ['profil_index', 'profil_show', 'profil_nouveau', 'profil_modifier'] ? 'active' }}"
+                        <a class="{{ route in ['profil_index', 'profil_show', 'profil_nouveau', 'profil_modifier'] ? 'active' }}"
                            href="{{ path('profil_index') }}">Profils</a>
                     </li>
                     <li>
-                        <a class="{{ app.request.attributes.get('_route') == 'profil_decouvrir' ? 'active' }}"
+                        <a class="{{ route == 'profil_decouvrir' ? 'active' }}"
                            href="{{ path('profil_decouvrir') }}">Découvrir</a>
                     </li>
                     {% if app.session.get('profil_id') %}
                         <li>
-                            <a class="{{ app.request.attributes.get('_route') == 'coeur_mes_coeurs' ? 'active' }}"
+                            <a class="{{ route == 'coeur_mes_coeurs' ? 'active' }}"
                                href="{{ path('coeur_mes_coeurs') }}">Mes cœurs</a>
                         </li>
                     {% endif %}

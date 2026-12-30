@@ -1,20 +1,28 @@
 {% import 'macros/ui.html.twig' as ui %}
 
 <article class="tuteur-card">
-    <span class="initiales" aria-hidden="true">{{ tuteur|initiales }}</span>
-    <h2>{{ tuteur.prenom }} {{ tuteur.nom }}</h2>
-    <p><strong>Entreprise :</strong> {{ tuteur.entreprise }}</p>
-    <p><strong>Email :</strong> <a href="mailto:{{ tuteur.email }}">{{ tuteur.email }}</a></p>
-    <p><strong>Téléphone :</strong>
-        {% if tuteur.telephone %}
-            {{ tuteur.telephone|tel }}
-        {% else %}
-            —
-        {% endif %}
-    </p>
-    <p><strong>Compétences :</strong>
-        {{ ui.competences(tuteur.competences, competences_libelles) }}
-    </p>
-    <a href="{{ path('tuteur_show', {id: tuteur.id}) }}">Voir</a>
-    {% block actions %}{% endblock %}
+    <div class="tuteur-card__identity">
+        <span class="initiales" aria-hidden="true">{{ tuteur|initiales }}</span>
+        <div>
+            <h2>{{ tuteur.prenom }} {{ tuteur.nom }}</h2>
+            <p class="tuteur-card__company">{{ tuteur.entreprise }}</p>
+        </div>
+    </div>
+    <div class="tuteur-card__details">
+        <p><strong>Email :</strong> <a href="mailto:{{ tuteur.email }}">{{ tuteur.email }}</a></p>
+        <p><strong>Téléphone :</strong>
+            {% if tuteur.telephone %}
+                {{ tuteur.telephone|tel }}
+            {% else %}
+                —
+            {% endif %}
+        </p>
+        <p><strong>Compétences :</strong>
+            {{ ui.competences(tuteur.competences, competences_libelles) }}
+        </p>
+    </div>
+    <div class="tuteur-card__actions">
+        <a class="btn btn-secondary" href="{{ path('tuteur_show', {id: tuteur.id}) }}">Voir le profil</a>
+        {% block actions %}{% endblock %}
+    </div>
 </article>

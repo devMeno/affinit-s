@@ -5,15 +5,16 @@
 {% block body %}
     <h1>Découvrir des profils</h1>
 
-    <form method="get" action="{{ path('profil_decouvrir') }}">
-        <label for="ville">Ville</label>
-        <input id="ville" name="ville" value="{{ ville }}">
-
-        <label for="ageMin">Âge minimum</label>
-        <input id="ageMin" name="ageMin" type="number" min="18" max="99" value="{{ ageMin }}">
-
-        <label for="ageMax">Âge maximum</label>
-        <input id="ageMax" name="ageMax" type="number" min="18" max="99" value="{{ ageMax }}">
+    <form class="filter-form profil-discovery-form" method="get" action="{{ path('profil_decouvrir') }}">
+        <div class="form-field">
+            <input id="ville" name="ville" value="{{ ville }}" placeholder="Rechercher dans les villes">
+        </div>
+        <div class="form-field">
+            <input id="ageMin" name="ageMin" type="number" min="18" max="99" value="{{ ageMin }}" placeholder="Age minimum (au moins 18 ans)">
+        </div>
+        <div class="form-field">
+            <input id="ageMax" name="ageMax" type="number" min="18" max="99" value="{{ ageMax }}" placeholder="Age maximum (au plus 99 ans)">
+        </div>
 
         <button type="submit">Filtrer</button>
     </form>
@@ -23,8 +24,10 @@
     {% else %}
         <div class="profil-cards">
             {% for profil in profils %}
-                {{ include('profil/_carte.html.twig', {profil: profil}) }}
-                {{ include('profil/_bouton_coeur.html.twig', {profil: profil}) }}
+                {{ include('profil/_carte.html.twig', {
+                    profil: profil,
+                    coeurAction: coeurAction
+                }) }}
             {% else %}
                 <p>Aucun profil à découvrir.</p>
             {% endfor %}

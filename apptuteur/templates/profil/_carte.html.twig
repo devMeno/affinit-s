@@ -1,6 +1,28 @@
 <article class="profil-card">
-    <h2>{{ profil.pseudo }}</h2>
-    <p><strong>Âge :</strong> {{ profil.age }} ans</p>
-    <p><strong>Ville :</strong> {{ profil.ville }}</p>
-    <a href="{{ path('profil_show', {id: profil.id}) }}">Voir</a>
+    <div class="profil-card__identity">
+        <span class="profil-card__avatar" aria-hidden="true">{{ profil.pseudo|slice(0, 1)|upper }}</span>
+        <div>
+            <h2>{{ profil.pseudo }}</h2>
+            <p class="profil-card__facts">{{ profil.age }} ans <span>·</span> {{ profil.ville }}</p>
+        </div>
+    </div>
+    {% if afficherDescription is not defined or afficherDescription %}
+        {% set description = profil.description|default('') %}
+        <p class="profil-card__description">
+            {{ description|slice(0, 80) }}{% if description|length > 80 %}…{% endif %}
+        </p>
+    {% endif %}
+    {% if dateEnvoi is defined %}
+        <p class="profil-card__date">{{ dateLibelle|default('Envoyé le') }} {{ dateEnvoi|date('d/m/Y à H:i') }}</p>
+    {% endif %}
+    <div class="profil-card__actions">
+        {% if lienVoir is not defined or lienVoir %}
+            <a class="btn btn-secondary" href="{{ path('profil_show', {id: profil.id}) }}">Voir le profil</a>
+        {% endif %}
+        {% if coeurAction|default(null) == 'send' %}
+            {{ include('profil/_bouton_coeur.html.twig', {profil: profil}) }}
+        {% elseif coeurAction|default(null) == 'remove' and coeur is defined and coeur %}
+            {{ include('profil/_bouton_coeur_retirer.html.twig', {coeur: coeur}) }}
+        {% endif %}
+    </div>
 </article>

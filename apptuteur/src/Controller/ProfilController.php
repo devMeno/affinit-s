@@ -71,6 +71,7 @@ class ProfilController extends AbstractController
          'ageMin' => $ageMinValeur,
          'ageMax' => $ageMaxValeur,
          'erreur' => $erreur,
+         'coeurAction' => 'send',
       ]);
    }
 
@@ -94,11 +95,16 @@ class ProfilController extends AbstractController
       $recu = $moi !== null
          && $coeurRepo->findOneBy(['emetteur' => $profil, 'destinataire' => $moi]) !== null;
       $envoye = $coeurEnvoye !== null;
+      $coeurAction = null;
+      if ($moi !== null && $moi->getId() !== $profil->getId()) {
+         $coeurAction = $envoye ? 'remove' : 'send';
+      }
 
       return $this->render('profil/show.html.twig', [
          'profil' => $profil,
          'profilCourant' => $moi,
          'coeurEnvoye' => $coeurEnvoye,
+         'coeurAction' => $coeurAction,
          'envoye' => $envoye,
          'recu' => $recu,
          'match' => $envoye && $recu,

@@ -3,10 +3,10 @@
 {% block title %}Inscription d’un tuteur – {{ parent() }}{% endblock %}
 
 {% block body %}
-    <h1>Inscription d’un tuteur</h1>
+    <h1 class="form-page-title">Inscription d’un tuteur</h1>
 
     {% if erreurs is not empty %}
-        <div class="erreurs" role="alert">
+        <div class="erreurs form-page-errors" role="alert">
             <h2>Erreurs dans le formulaire</h2>
             <ul>
                 {% for erreur in erreurs %}

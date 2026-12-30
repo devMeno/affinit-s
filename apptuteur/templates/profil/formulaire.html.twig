@@ -3,10 +3,10 @@
 {% block title %}Profil – Affinités{% endblock %}
 
 {% block body %}
-    <h1>{{ titre }}</h1>
+    <h1 class="form-page-title">{{ titre }}</h1>
 
     {% for erreur in erreurs %}
-        <p class="erreur">{{ erreur }}</p>
+        <p class="erreur form-page-error">{{ erreur }}</p>
     {% endfor %}
 
     <form class="profil-form" method="post" action="{{ path(action, parametres) }}">
@@ -14,21 +14,23 @@
 
         <label for="pseudo">Pseudo</label>
         <input id="pseudo" name="pseudo" maxlength="50" required
-               value="{{ valeurs.pseudo|default('') }}">
+               value="{{ valeurs.pseudo|default('') }}" placeholder="Le pseudo que vous voulez">
 
         <label for="dateNaissance">Date de naissance</label>
         <input id="dateNaissance" type="date" name="dateNaissance" required
-               value="{{ valeurs.dateNaissance|default('') }}">
+               value="{{ valeurs.dateNaissance|default('') }}" placeholder="Votre date de naissance">
 
         <label for="ville">Ville</label>
         <input id="ville" name="ville" maxlength="100" required
-               value="{{ valeurs.ville|default('') }}">
+               value="{{ valeurs.ville|default('') }}" placeholder="Votre ville">
 
         <label for="description">Présentation</label>
-        <textarea id="description" name="description" required>{{ valeurs.description|default('') }}</textarea>
+        <textarea id="description" name="description" placeholder="Parlez de vous" required>{{ valeurs.description|default('') }}</textarea>
 
         <button type="submit">Enregistrer</button>
     </form>
 
-    <p><a href="{{ path('profil_index') }}">Retour à la liste</a></p>
+    <p class="form-page-back">
+        <a class="btn btn-secondary" href="{{ path('profil_index') }}">Retour à la liste</a>
+    </p>
 {% endblock %}

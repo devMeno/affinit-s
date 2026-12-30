@@ -38,6 +38,8 @@ class SujetController extends AbstractController
          }
       }
 
+      usort($sujets, static fn (array $a, array $b): int => $a['sujet'] <=> $b['sujet']);
+
       return $this->render('sujet/index.html.twig', [
          'sujets' => $sujets,
          'entreprises' => $entreprises,

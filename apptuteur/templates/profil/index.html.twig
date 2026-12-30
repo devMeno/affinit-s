@@ -3,18 +3,22 @@
 {% block title %}Profils – {{ parent() }}{% endblock %}
 
 {% block body %}
-    <h1>Profils actifs</h1>
-    <p><a class="btn" href="{{ path('profil_nouveau') }}">Nouveau profil</a></p>
+    <div class="profil-index-header">
+        <div class="profil-index-title-search">
+            <h1>Profils actifs</h1>
+            <form class="profil-search" method="get" action="{{ path('profil_index') }}">
+                <div class="form-field">
+                    <input id="ville" name="ville" value="{{ ville }}" placeholder="Rechercher dans les villes">
+                </div>
+                <div class="form-field">
+                    <input id="pseudo" name="pseudo" value="{{ pseudo }}" placeholder="Rechercher dans les pseudos">
+                </div>
 
-    <form class="profil-search" method="get" action="{{ path('profil_index') }}">
-        <label for="ville">Ville</label>
-        <input id="ville" name="ville" value="{{ ville }}" placeholder="Toutes les villes">
-
-        <label for="pseudo">Pseudo</label>
-        <input id="pseudo" name="pseudo" value="{{ pseudo }}" placeholder="Rechercher dans les pseudos">
-
-        <button type="submit">Rechercher</button>
-    </form>
+                <button type="submit">Rechercher</button>
+            </form>
+        </div>
+        <a class="btn" href="{{ path('profil_nouveau') }}">Nouveau profil</a>
+    </div>
 
     <section class="profil-cards">
         {% for profil in profils %}
