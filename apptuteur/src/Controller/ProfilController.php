@@ -28,6 +28,52 @@ class ProfilController extends AbstractController
       ]);
    }
 
+   #[Route('/decouvrir', name: 'profil_decouvrir', methods: ['GET'])]
+   public function decouvrir(
+      Request $request,
+      ProfilRepository $repo,
+      CoeurRepository $coeurRepo
+   ): Response {
+      $moi = $this->profilCourant($request, $repo);
+      if ($moi === null) {
+         $this->addFlash('success', "Choisissez d'abord un profil");
+
+         return $this->redirectToRoute('demo_connexion');
+      }
+
+      $ville = $request->query->get('ville', '');
+      $ville = \is_string($ville) ? trim($ville) : '';
+
+      $ageMinValeur = $request->query->get('ageMin', '');
+      $ageMinValeur = \is_string($ageMinValeur) ? trim($ageMinValeur) : '';
+      $ageMin = ctype_digit($ageMinValeur) ? (int) $ageMinValeur : null;
+
+      $ageMaxValeur = $request->query->get('ageMax', '');
+      $ageMaxValeur = \is_string($ageMaxValeur) ? trim($ageMaxValeur) : '';
+      $ageMax = ctype_digit($ageMaxValeur) ? (int) $ageMaxValeur : null;
+
+      $erreur = null;
+      $profils = [];
+      if ($ageMin !== null && $ageMax !== null && $ageMin > $ageMax) {
+         $erreur = "L'âge minimum ne peut pas dépasser l'âge maximum.";
+      } else {
+         $exclus = [$moi->getId()];
+         foreach ($coeurRepo->findBy(['emetteur' => $moi]) as $coeur) {
+            $exclus[] = $coeur->getDestinataire()->getId();
+         }
+
+         $profils = $repo->decouvrir($exclus, $ville, $ageMin, $ageMax);
+      }
+
+      return $this->render('profil/decouvrir.html.twig', [
+         'profils' => $profils,
+         'ville' => $ville,
+         'ageMin' => $ageMinValeur,
+         'ageMax' => $ageMaxValeur,
+         'erreur' => $erreur,
+      ]);
+   }
+
    #[Route('/profils/{id<\d+>}', name: 'profil_show', methods: ['GET'])]
    public function show(
       int $id,
@@ -224,6 +270,8 @@ class ProfilController extends AbstractController
 
       return $erreurs;
    }
+
+   
 
    private function formulaire(
       array $valeurs,
