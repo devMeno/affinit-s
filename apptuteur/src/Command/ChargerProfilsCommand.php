@@ -4,26 +4,22 @@ namespace App\Command;
 
 use App\Entity\Profil;
 use Doctrine\ORM\EntityManagerInterface;
-
-
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'app:charger-profils',
-    description: 'Add a short description for your command',
+    description: 'Charge des profils de démonstration de façon idempotente.',
 )]
 class ChargerProfilsCommand extends Command
 {
     public function __construct(private EntityManagerInterface $em)
     {
-    parent::__construct();
+        parent::__construct();
     }
+
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $donnees = [
@@ -53,7 +49,8 @@ class ChargerProfilsCommand extends Command
             $this->em->persist($profil);
         }
         $this->em->flush();
-        $output->writeln("Profils enregistrés.");
+        $output->writeln('Profils de démonstration chargés.');
+
         return Command::SUCCESS;
     }
 }

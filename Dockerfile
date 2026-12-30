@@ -1,4 +1,4 @@
-# Utiliser l'image PHP 8.1-FPM comme base
+# Utiliser l'image PHP 8.5-FPM comme base
 FROM php:8.5-fpm
 
 # Installer les dépendances nécessaires
