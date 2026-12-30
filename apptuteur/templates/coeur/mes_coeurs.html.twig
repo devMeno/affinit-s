@@ -22,6 +22,7 @@
             {% for coeur in envoyes %}
                 {% include 'profil/_carte.html.twig' with {profil: coeur.destinataire} %}
                 <p>Envoyé le {{ coeur.dateEnvoi|date('d/m/Y à H:i') }}</p>
+                {% include 'profil/_bouton_coeur_retirer.html.twig' with {coeur: coeur} %}
             {% else %}
                 <p>Vous n'avez encore envoyé aucun cœur.</p>
             {% endfor %}

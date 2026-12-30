@@ -9,6 +9,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\Profil;
+use App\Repository\CoeurRepository;
 
 class ProfilController extends AbstractController
 {
@@ -28,15 +29,33 @@ class ProfilController extends AbstractController
    }
 
    #[Route('/profils/{id<\d+>}', name: 'profil_show', methods: ['GET'])]
-   public function show(int $id, ProfilRepository $repo): Response
+   public function show(
+      int $id,
+      Request $request,
+      ProfilRepository $repo,
+      CoeurRepository $coeurRepo
+   ): Response
    {
       $profil = $repo->find($id);
       if ($profil === null) {
          throw $this->createNotFoundException('Profil introuvable');
       }
 
+      $moi = $this->profilCourant($request, $repo);
+      $coeurEnvoye = $moi !== null
+         ? $coeurRepo->findOneBy(['emetteur' => $moi, 'destinataire' => $profil])
+         : null;
+      $recu = $moi !== null
+         && $coeurRepo->findOneBy(['emetteur' => $profil, 'destinataire' => $moi]) !== null;
+      $envoye = $coeurEnvoye !== null;
+
       return $this->render('profil/show.html.twig', [
          'profil' => $profil,
+         'profilCourant' => $moi,
+         'coeurEnvoye' => $coeurEnvoye,
+         'envoye' => $envoye,
+         'recu' => $recu,
+         'match' => $envoye && $recu,
       ]);
    }
 

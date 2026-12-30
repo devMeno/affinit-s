@@ -1,4 +1,5 @@
 {% extends 'base.html.twig' %}
+{% import 'macros/ui.html.twig' as ui %}
 
 {% block title %}Profil de {{ profil.pseudo }} – {{ parent() }}{% endblock %}
 
@@ -17,8 +18,22 @@
             <strong>Inscrit le :</strong>
             {{ profil.dateInscription|date('d/m/Y à H:i') }}
         </p>
-        {% if app.session.get('profil_id') and app.session.get('profil_id') != profil.id %}
+
+        {% if match %}
+            {{ ui.badge("C'est un match !", 'success') }}
+        {% else %}
+            {% if envoye %}
+                {{ ui.badge('Vous lui avez envoyé un cœur') }}
+            {% endif %}
+            {% if recu %}
+                {{ ui.badge('Ce profil vous a envoyé un cœur', 'warning') }}
+            {% endif %}
+        {% endif %}
+
+        {% if profilCourant and profilCourant.id != profil.id and not envoye %}
             {{ include('profil/_bouton_coeur.html.twig', {profil: profil}) }}
+        {% elseif profilCourant and profilCourant.id != profil.id and coeurEnvoye %}
+            {{ include('profil/_bouton_coeur_retirer.html.twig', {coeur: coeurEnvoye}) }}
         {% endif %}
     </section>
 
