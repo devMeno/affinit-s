@@ -100,6 +100,45 @@ class CoeurController extends AbstractController
         ]);
     }
 
+    #[Route('/coeurs/{id<\d+>}/retirer', name: 'coeur_retirer', methods: ['POST'])]
+    public function retirer(
+        int $id,
+        Request $request,
+        ProfilRepository $profilRepo,
+        CoeurRepository $coeurRepo,
+        EntityManagerInterface $entityManager
+    ): Response {
+        $submittedToken = $request->request->get('_token');
+        if (
+            !\is_string($submittedToken)
+            || !$this->isCsrfTokenValid('coeur_retirer_' . $id, $submittedToken)
+        ) {
+            throw $this->createAccessDeniedException('Jeton CSRF invalide.');
+        }
+
+        $moi = $this->profilCourant($request, $profilRepo);
+        if ($moi === null) {
+            $this->addFlash('success', "Choisissez d'abord un profil");
+
+            return $this->redirectToRoute('demo_connexion');
+        }
+
+        $coeur = $coeurRepo->find($id);
+        if ($coeur === null) {
+            throw $this->createNotFoundException('Cœur introuvable.');
+        }
+
+        if ($coeur->getEmetteur()?->getId() !== $moi->getId()) {
+            throw $this->createAccessDeniedException('Vous ne pouvez pas retirer ce cœur.');
+        }
+
+        $entityManager->remove($coeur);
+        $entityManager->flush();
+        $this->addFlash('success', 'Cœur retiré');
+
+        return $this->redirectToRoute('coeur_mes_coeurs');
+    }
+
     private function profilCourant(Request $request, ProfilRepository $repo): ?Profil
     {
         $id = $request->getSession()->get('profil_id');
