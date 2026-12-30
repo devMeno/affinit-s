@@ -40,6 +40,12 @@
                         <a class="{{ app.request.attributes.get('_route') in ['profil_index', 'profil_show', 'profil_nouveau', 'profil_modifier'] ? 'active' }}"
                            href="{{ path('profil_index') }}">Profils</a>
                     </li>
+                    {% if app.session.get('profil_id') %}
+                        <li>
+                            <a class="{{ app.request.attributes.get('_route') == 'coeur_mes_coeurs' ? 'active' }}"
+                               href="{{ path('coeur_mes_coeurs') }}">Mes cœurs</a>
+                        </li>
+                    {% endif %}
                 </ul>
             </nav>
         </header>

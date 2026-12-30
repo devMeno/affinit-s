@@ -64,6 +64,42 @@ class CoeurController extends AbstractController
         return $this->redirectToRoute('profil_show', ['id' => $id]);
     }
 
+    #[Route('/mes-coeurs', name: 'coeur_mes_coeurs', methods: ['GET'])]
+    public function mesCoeurs(Request $request, ProfilRepository $profilRepo, CoeurRepository $coeurRepo): Response
+    {
+        $moi = $this->profilCourant($request, $profilRepo);
+        if ($moi === null) {
+            $this->addFlash('success', "Choisissez d'abord un profil");
+
+            return $this->redirectToRoute('demo_connexion');
+        }
+
+        $mesCoeursEnvoyes = $coeurRepo->findBy(['emetteur' => $moi], ['dateEnvoi' => 'DESC']);
+        $mesCoeursReçus = $coeurRepo->findBy(['destinataire' => $moi], ['dateEnvoi' => 'DESC']);
+        $emetteursRecus = [];
+        foreach ($mesCoeursReçus as $coeurRecu) {
+            $emetteurId = $coeurRecu->getEmetteur()?->getId();
+            if ($emetteurId !== null) {
+                $emetteursRecus[$emetteurId] = true;
+            }
+        }
+
+        $matchs = array_values(array_filter(
+            $mesCoeursEnvoyes,
+            static function (Coeur $coeurEnvoye) use ($emetteursRecus): bool {
+                $destinataireId = $coeurEnvoye->getDestinataire()?->getId();
+
+                return $destinataireId !== null && isset($emetteursRecus[$destinataireId]);
+            }
+        ));
+
+        return $this->render('coeur/mes_coeurs.html.twig', [
+            'matchs' => $matchs,
+            'envoyes' => $mesCoeursEnvoyes,
+            'recus' => $mesCoeursReçus,
+        ]);
+    }
+
     private function profilCourant(Request $request, ProfilRepository $repo): ?Profil
     {
         $id = $request->getSession()->get('profil_id');
