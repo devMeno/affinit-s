@@ -640,6 +640,46 @@ select[multiple] {
     color: #3a9465;
 }
 
+.stats-resume {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stats-indicateur {
+    padding: 1rem;
+    border: 1px solid var(--outline);
+    border-radius: 0.65rem;
+    background: var(--surface);
+}
+
+.stats-indicateur h2 {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.stats-indicateur p {
+    margin: 0.35rem 0 0;
+    color: var(--primary);
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.stats-tableaux {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.stats-tableaux section {
+    min-width: 0;
+}
+
+.stats-tableaux table {
+    margin-top: 0.75rem;
+}
+
 button,
 .btn {
     display: inline-flex;
@@ -753,6 +793,10 @@ button:disabled,
     .navbar-account {
         flex-wrap: wrap;
         margin: 0 0 0.35rem;
+    }
+
+    .stats-tableaux {
+        grid-template-columns: 1fr;
     }
 
     .profil-index-header {

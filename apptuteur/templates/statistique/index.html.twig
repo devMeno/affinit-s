@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Statistiques – {{ parent() }}{% endblock %}
+
+{% block body %}
+    <h1>Statistiques</h1>
+
+    <section class="stats-resume" aria-label="Résumé des statistiques">
+        <article class="stats-indicateur">
+            <h2>Profils actifs</h2>
+            <p>{{ profilsActifs }}</p>
+        </article>
+        <article class="stats-indicateur">
+            <h2>Cœurs envoyés au total</h2>
+            <p>{{ totalCoeurs }}</p>
+        </article>
+    </section>
+
+    <div class="stats-tableaux">
+        <section>
+            <h2>Profils actifs par ville</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ville</th>
+                        <th>Nombre de profils</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ligne in profilsParVille %}
+                        <tr>
+                            <td>{{ ligne.ville }}</td>
+                            <td>{{ ligne.nombre }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="2">Aucun profil actif.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Profils les plus aimés</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pseudo</th>
+                        <th>Cœurs reçus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ligne in plusAimes %}
+                        <tr>
+                            <td>{{ ligne.pseudo }}</td>
+                            <td>{{ ligne.nombre }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="2">Aucun cœur envoyé.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </div>
+{% endblock %}

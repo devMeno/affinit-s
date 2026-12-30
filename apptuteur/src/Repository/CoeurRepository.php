@@ -30,6 +30,23 @@ class CoeurRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    /**
+     * @return array<int, array{pseudo: string, nombre: int|string}>
+     */
+    public function lesPlusAimes(int $limite = 3): array
+    {
+        return $this->createQueryBuilder('c')
+            ->select('d.pseudo AS pseudo, COUNT(c.id) AS nombre')
+            ->join('c.destinataire', 'd')
+            ->groupBy('d.id')
+            ->addGroupBy('d.pseudo')
+            ->orderBy('nombre', 'DESC')
+            ->addOrderBy('d.pseudo', 'ASC')
+            ->setMaxResults($limite)
+            ->getQuery()
+            ->getArrayResult();
+    }
+
     //    /**
     //     * @return Coeur[] Returns an array of Coeur objects
     //     */
