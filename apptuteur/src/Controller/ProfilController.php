@@ -5,9 +5,9 @@ namespace App\Controller;
 use App\Repository\ProfilRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\HttpFoundation\Request;
 use App\Entity\Profil;
 
 class ProfilController extends AbstractController
@@ -222,5 +222,13 @@ class ProfilController extends AbstractController
          'parametres' => $parametres,
          'token_id' => $tokenId,
       ], new Response(status: $status));
+   }
+
+   private function profilCourant(Request $request, ProfilRepository $repo): ?Profil
+   {
+      $id = $request->getSession()->get('profil_id');
+      $profil = $id ? $repo->find($id) : null;
+
+      return ($profil && $profil->isActif()) ? $profil : null;
    }
 }

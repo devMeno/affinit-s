@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\ProfilRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -32,10 +34,17 @@ class Profil
     #[ORM\Column]
     private ?bool $actif = null;
 
+    /**
+     * @var Collection<int, Coeur>
+     */
+    #[ORM\OneToMany(targetEntity: Coeur::class, mappedBy: 'emetteur')]
+    private Collection $coeurs;
+
     public function __construct()
     {
         $this->dateInscription = new \DateTimeImmutable();
         $this->actif = true;
+        $this->coeurs = new ArrayCollection();
     }
 
     //Méthodes
@@ -118,6 +127,36 @@ class Profil
     public function setActif(bool $actif): static
     {
         $this->actif = $actif;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Coeur>
+     */
+    public function getCoeurs(): Collection
+    {
+        return $this->coeurs;
+    }
+
+    public function addCoeur(Coeur $coeur): static
+    {
+        if (!$this->coeurs->contains($coeur)) {
+            $this->coeurs->add($coeur);
+            $coeur->setEmetteur($this);
+        }
+
+        return $this;
+    }
+
+    public function removeCoeur(Coeur $coeur): static
+    {
+        if ($this->coeurs->removeElement($coeur)) {
+            // set the owning side to null (unless already changed)
+            if ($coeur->getEmetteur() === $this) {
+                $coeur->setEmetteur(null);
+            }
+        }
 
         return $this;
     }
